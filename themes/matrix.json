@@ -1,0 +1,177 @@
+{
+  "id": "matrix",
+  "name": "Matrix",
+  "description": "Phosphor-green terminal look for wide strips (1920x462 and similar).",
+  "aspect": 4.156,
+  "default_dwell": 15,
+  "palette": {
+    "bg": "#030705",
+    "card": "#07110b",
+    "edge": "#1d442e",
+    "text": "#d6ffe6",
+    "dim": "#83ba99",
+    "faint": "#6fa383",
+    "accent": "#3cff8c",
+    "good": "#2eb86a",
+    "warn": "#ffbe46",
+    "bad": "#ff5c6a"
+  },
+  "fonts": {},
+  "screens": [
+    {
+      "id": "status",
+      "name": "Status",
+      "dwell": 15,
+      "widgets": [
+        {"type": "text", "text": ">_ {{ system.host }}", "x": 0.02, "y": 0.02, "w": 0.36, "h": 0.08, "size": 0.048, "font": "mono", "weight": "bold", "color": "accent", "valign": "middle"},
+        {"type": "badge", "text": "{{ alarm.verdict }}", "state": "alarm.state", "x": 0.44, "y": 0.022, "w": 0.34, "h": 0.072, "size": 0.036, "radius": 0.014, "font": "mono"},
+        {"type": "clock", "x": 0.81, "y": 0.015, "w": 0.17, "h": 0.085, "size": 0.078, "font": "mono", "weight": "bold", "color": "text", "align": "right"},
+
+        {"type": "rect", "x": 0.020, "y": 0.135, "w": 0.228, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "CPU", "label_size": 0.038, "value": "system.cpu.percent", "unit": "%", "x": 0.034, "y": 0.16, "w": 0.200, "h": 0.36, "size": 0.22, "font": "mono", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+        {"type": "text", "text": "{{ system.cpu.cores }} cores · load {{ system.load.1 }}", "x": 0.034, "y": 0.565, "w": 0.200, "h": 0.06, "size": 0.034, "font": "mono", "color": "dim"},
+        {"type": "bar", "value": "system.cpu.percent", "x": 0.034, "y": 0.665, "w": 0.200, "h": 0.06, "thickness": 0.020, "show_value": false, "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.264, "y": 0.135, "w": 0.228, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "RAM", "label_size": 0.038, "value": "system.mem.percent", "unit": "%", "x": 0.278, "y": 0.16, "w": 0.200, "h": 0.36, "size": 0.22, "font": "mono", "thresholds": [{"value": 85, "state": "warn"}, {"value": 95, "state": "bad"}]},
+        {"type": "text", "text": "{{ system.mem.used_gb }} / {{ system.mem.total_gb }} GB", "x": 0.278, "y": 0.565, "w": 0.200, "h": 0.06, "size": 0.034, "font": "mono", "color": "dim"},
+        {"type": "bar", "value": "system.mem.percent", "x": 0.278, "y": 0.665, "w": 0.200, "h": 0.06, "thickness": 0.020, "show_value": false, "thresholds": [{"value": 85, "state": "warn"}, {"value": 95, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.508, "y": 0.135, "w": 0.228, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "DISK /", "label_size": 0.038, "value": "system.disk.percent", "unit": "%", "x": 0.522, "y": 0.16, "w": 0.200, "h": 0.36, "size": 0.22, "font": "mono", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+        {"type": "text", "text": "{{ system.disk.free_gb|gb }} free", "x": 0.522, "y": 0.565, "w": 0.200, "h": 0.06, "size": 0.034, "font": "mono", "color": "dim"},
+        {"type": "bar", "value": "system.disk.percent", "x": 0.522, "y": 0.665, "w": 0.200, "h": 0.06, "thickness": 0.020, "show_value": false, "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.752, "y": 0.135, "w": 0.228, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "CONTAINERS", "label_size": 0.038, "value": "docker.running", "empty": "n/a", "x": 0.766, "y": 0.16, "w": 0.200, "h": 0.36, "size": 0.22, "font": "mono"},
+        {"type": "text", "text": "docker not configured", "x": 0.766, "y": 0.565, "w": 0.200, "h": 0.06, "size": 0.032, "font": "mono", "color": "faint"},
+        {"type": "rect", "visible": "{{ docker.containers }}", "x": 0.764, "y": 0.56, "w": 0.204, "h": 0.16, "fill": "card", "radius": 0},
+        {"type": "text", "visible": "{{ docker.containers }}", "text": "{{ docker.running }}/{{ docker.total }} running · {{ docker.stopped }} stopped", "x": 0.766, "y": 0.565, "w": 0.200, "h": 0.06, "size": 0.034, "font": "mono", "color": "dim"},
+        {"type": "text", "visible": "{{ docker.containers }}", "text": "{{ docker.unhealthy }} unhealthy", "x": 0.766, "y": 0.655, "w": 0.200, "h": 0.06, "size": 0.034, "font": "mono", "color": "{{ docker.health_state }}"},
+
+        {"type": "line", "x": 0.02, "y": 0.815, "w": 0.96, "h": 0.0, "color": "edge", "width": 0.002},
+        {"type": "text", "text": "UP {{ system.uptime|hms }}", "x": 0.02, "y": 0.84, "w": 0.20, "h": 0.10, "size": 0.044, "font": "mono", "color": "dim"},
+        {"type": "text", "text": "LOAD {{ system.load.1 }} · {{ system.load.5 }} · {{ system.load.15 }}", "x": 0.23, "y": 0.84, "w": 0.27, "h": 0.10, "size": 0.042, "font": "mono", "color": "dim"},
+        {"type": "text", "text": "NET  ↓{{ system.net.rx_mbps }}  ↑{{ system.net.tx_mbps }} Mb/s", "x": 0.51, "y": 0.84, "w": 0.25, "h": 0.10, "size": 0.042, "font": "mono", "color": "dim"},
+        {"type": "text", "text": "GPU n/a", "x": 0.77, "y": 0.84, "w": 0.21, "h": 0.10, "size": 0.042, "font": "mono", "color": "faint", "align": "right"},
+        {"type": "rect", "visible": "{{ system.gpu.name }}", "x": 0.77, "y": 0.835, "w": 0.21, "h": 0.11, "fill": "bg", "radius": 0},
+        {"type": "text", "visible": "{{ system.gpu.name }}", "text": "GPU {{ system.gpu.temp }}°C · {{ system.gpu.util }}%", "x": 0.77, "y": 0.84, "w": 0.21, "h": 0.10, "size": 0.042, "font": "mono", "color": "dim", "align": "right"}
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Server",
+      "dwell": 12,
+      "widgets": [
+        {"type": "text", "text": ">_ SYSTEM", "x": 0.02, "y": 0.02, "w": 0.28, "h": 0.08, "size": 0.048, "font": "mono", "weight": "bold", "color": "accent"},
+        {"type": "text", "text": "{{ system.host }}  ·  up {{ system.uptime|hms }}", "x": 0.32, "y": 0.02, "w": 0.46, "h": 0.08, "size": 0.038, "font": "mono", "color": "dim", "align": "center"},
+        {"type": "clock", "x": 0.81, "y": 0.015, "w": 0.17, "h": 0.085, "size": 0.078, "font": "mono", "weight": "bold", "align": "right"},
+
+        {"type": "rect", "x": 0.02, "y": 0.13, "w": 0.455, "h": 0.69, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "bar", "label": "CPU · {{ system.cpu.cores }} cores", "value": "system.cpu.percent", "x": 0.04, "y": 0.165, "w": 0.415, "h": 0.14, "thickness": 0.032, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+        {"type": "bar", "label": "RAM · {{ system.mem.used_gb }} / {{ system.mem.total_gb }} GB", "value": "system.mem.percent", "x": 0.04, "y": 0.33, "w": 0.415, "h": 0.14, "thickness": 0.032, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 85, "state": "warn"}, {"value": 95, "state": "bad"}]},
+        {"type": "bar", "label": "SWAP · {{ system.swap.used_gb }} / {{ system.swap.total_gb }} GB", "value": "system.swap.percent", "x": 0.04, "y": 0.495, "w": 0.415, "h": 0.14, "thickness": 0.032, "label_size": 0.042, "unit": "%"},
+        {"type": "bar", "label": "DISK · {{ system.disk.free_gb|gb }} free", "value": "system.disk.percent", "x": 0.04, "y": 0.66, "w": 0.415, "h": 0.14, "thickness": 0.032, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.495, "y": 0.13, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "LOAD 1m", "label_size": 0.036, "value": "system.load.1", "x": 0.51, "y": 0.15, "w": 0.205, "h": 0.23, "size": 0.125, "font": "mono"},
+        {"type": "text", "text": "5m {{ system.load.5 }} · 15m {{ system.load.15 }}", "x": 0.51, "y": 0.395, "w": 0.205, "h": 0.055, "size": 0.032, "font": "mono", "color": "dim"},
+
+        {"type": "rect", "x": 0.745, "y": 0.13, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "text", "text": "GPU TEMP", "x": 0.76, "y": 0.15, "w": 0.205, "h": 0.07, "size": 0.036, "font": "mono", "color": "faint", "valign": "top"},
+        {"type": "text", "text": "n/a", "x": 0.76, "y": 0.23, "w": 0.205, "h": 0.15, "size": 0.115, "font": "mono", "weight": "bold", "color": "dim"},
+        {"type": "text", "text": "no GPU detected", "x": 0.76, "y": 0.395, "w": 0.205, "h": 0.055, "size": 0.032, "font": "mono", "color": "faint"},
+        {"type": "rect", "visible": "{{ system.gpu.name }}", "x": 0.745, "y": 0.13, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "visible": "{{ system.gpu.name }}", "label": "GPU TEMP", "label_size": 0.036, "value": "system.gpu.temp", "empty": "n/a", "unit": "°C", "x": 0.76, "y": 0.15, "w": 0.205, "h": 0.23, "size": 0.125, "font": "mono", "thresholds": [{"value": 78, "state": "bad"}]},
+        {"type": "text", "visible": "{{ system.gpu.name }}", "text": "{{ system.gpu.name }}", "x": 0.76, "y": 0.395, "w": 0.205, "h": 0.055, "size": 0.032, "font": "mono", "color": "dim"},
+
+        {"type": "rect", "x": 0.495, "y": 0.485, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "text", "text": "GPU LOAD", "x": 0.51, "y": 0.505, "w": 0.205, "h": 0.07, "size": 0.036, "font": "mono", "color": "faint", "valign": "top"},
+        {"type": "text", "text": "n/a", "x": 0.51, "y": 0.585, "w": 0.205, "h": 0.15, "size": 0.115, "font": "mono", "weight": "bold", "color": "dim"},
+        {"type": "rect", "visible": "{{ system.gpu.name }}", "x": 0.495, "y": 0.485, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "visible": "{{ system.gpu.name }}", "label": "GPU LOAD", "label_size": 0.036, "value": "system.gpu.util", "empty": "n/a", "unit": "%", "x": 0.51, "y": 0.505, "w": 0.205, "h": 0.26, "size": 0.125, "font": "mono"},
+
+        {"type": "rect", "x": 0.745, "y": 0.485, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "text", "text": "VRAM", "x": 0.76, "y": 0.505, "w": 0.205, "h": 0.07, "size": 0.036, "font": "mono", "color": "faint", "valign": "top"},
+        {"type": "text", "text": "n/a", "x": 0.76, "y": 0.585, "w": 0.205, "h": 0.15, "size": 0.115, "font": "mono", "weight": "bold", "color": "dim"},
+        {"type": "rect", "visible": "{{ system.gpu.name }}", "x": 0.745, "y": 0.485, "w": 0.235, "h": 0.335, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "visible": "{{ system.gpu.name }}", "label": "VRAM", "label_size": 0.036, "value": "system.gpu.vram_percent", "empty": "n/a", "unit": "%", "x": 0.76, "y": 0.505, "w": 0.205, "h": 0.26, "size": 0.125, "font": "mono"},
+
+        {"type": "line", "x": 0.02, "y": 0.855, "w": 0.96, "h": 0.0, "color": "edge", "width": 0.002},
+        {"type": "text", "text": "NET  ↓{{ system.net.rx_mbps }} Mb/s   ↑{{ system.net.tx_mbps }} Mb/s", "x": 0.02, "y": 0.875, "w": 0.45, "h": 0.09, "size": 0.04, "font": "mono", "color": "dim"},
+        {"type": "text", "text": "CPU TEMP n/a", "x": 0.52, "y": 0.875, "w": 0.46, "h": 0.09, "size": 0.04, "font": "mono", "color": "faint", "align": "right"},
+        {"type": "rect", "visible": "{{ system.temp }}", "x": 0.65, "y": 0.87, "w": 0.33, "h": 0.10, "fill": "bg", "radius": 0},
+        {"type": "text", "visible": "{{ system.temp }}", "text": "CPU TEMP {{ system.temp }}°C", "x": 0.52, "y": 0.875, "w": 0.46, "h": 0.09, "size": 0.04, "font": "mono", "color": "dim", "align": "right"}
+      ]
+    },
+    {
+      "id": "containers",
+      "name": "Containers",
+      "dwell": 12,
+      "widgets": [
+        {"type": "text", "text": ">_ CONTAINERS", "x": 0.02, "y": 0.02, "w": 0.32, "h": 0.08, "size": 0.048, "font": "mono", "weight": "bold", "color": "accent"},
+        {"type": "text", "text": "{{ docker.running }} running · {{ docker.unhealthy }} unhealthy · {{ docker.stopped }} stopped", "x": 0.36, "y": 0.02, "w": 0.44, "h": 0.08, "size": 0.036, "font": "mono", "color": "dim", "align": "center"},
+        {"type": "clock", "x": 0.82, "y": 0.015, "w": 0.16, "h": 0.085, "size": 0.078, "font": "mono", "weight": "bold", "align": "right"},
+
+        {"type": "rect", "x": 0.02, "y": 0.13, "w": 0.96, "h": 0.72, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "rows", "items": "docker.containers", "header": true, "x": 0.04, "y": 0.155, "w": 0.92, "h": 0.67, "max_rows": 6, "row_height": 0.095, "size": 0.042,
+          "columns": [
+            {"key": "name", "label": "NAME", "width": 0.40, "color": "text"},
+            {"key": "state", "label": "STATE", "width": 0.16, "color": "dim"},
+            {"key": "status", "label": "STATUS", "width": 0.44, "color": "dim"}
+          ],
+          "empty": "No containers reported. Is the docker provider configured?"},
+
+        {"type": "text", "text": "HOST {{ system.host }} · UP {{ system.uptime|hms }}", "x": 0.02, "y": 0.88, "w": 0.55, "h": 0.08, "size": 0.038, "font": "mono", "color": "faint"},
+        {"type": "text", "text": "{{ alarm.verdict }}", "x": 0.58, "y": 0.88, "w": 0.40, "h": 0.08, "size": 0.038, "font": "mono", "color": "dim", "align": "right"}
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Network",
+      "dwell": 10,
+      "widgets": [
+        {"type": "text", "text": ">_ NETWORK", "x": 0.02, "y": 0.02, "w": 0.35, "h": 0.08, "size": 0.048, "font": "mono", "weight": "bold", "color": "accent"},
+        {"type": "text", "text": "{{ system.host }} · up {{ system.uptime|hms }}", "x": 0.36, "y": 0.02, "w": 0.42, "h": 0.08, "size": 0.038, "font": "mono", "color": "dim", "align": "center"},
+        {"type": "clock", "x": 0.81, "y": 0.015, "w": 0.17, "h": 0.085, "size": 0.078, "font": "mono", "weight": "bold", "align": "right"},
+
+        {"type": "rect", "x": 0.02, "y": 0.135, "w": 0.305, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "DOWNLOAD", "label_size": 0.038, "value": "system.net.rx_mbps", "unit": "Mb/s", "x": 0.04, "y": 0.165, "w": 0.265, "h": 0.42, "size": 0.21, "font": "mono"},
+        {"type": "text", "text": "ingress throughput", "x": 0.04, "y": 0.65, "w": 0.265, "h": 0.07, "size": 0.036, "font": "mono", "color": "dim"},
+
+        {"type": "rect", "x": 0.3475, "y": 0.135, "w": 0.305, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "UPLOAD", "label_size": 0.038, "value": "system.net.tx_mbps", "unit": "Mb/s", "x": 0.3675, "y": 0.165, "w": 0.265, "h": 0.42, "size": 0.21, "font": "mono"},
+        {"type": "text", "text": "egress throughput", "x": 0.3675, "y": 0.65, "w": 0.265, "h": 0.07, "size": 0.036, "font": "mono", "color": "dim"},
+
+        {"type": "rect", "x": 0.675, "y": 0.135, "w": 0.305, "h": 0.635, "fill": "card", "outline": "edge", "radius": 14},
+        {"type": "metric", "label": "LOAD 1m", "label_size": 0.038, "value": "system.load.1", "x": 0.695, "y": 0.165, "w": 0.265, "h": 0.42, "size": 0.21, "font": "mono"},
+        {"type": "text", "text": "5m {{ system.load.5 }} · 15m {{ system.load.15 }}", "x": 0.695, "y": 0.65, "w": 0.265, "h": 0.07, "size": 0.036, "font": "mono", "color": "dim"},
+
+        {"type": "line", "x": 0.02, "y": 0.815, "w": 0.96, "h": 0.0, "color": "edge", "width": 0.002},
+        {"type": "text", "text": "CPU {{ system.cpu.percent }}%  ·  RAM {{ system.mem.percent }}%  ·  DISK {{ system.disk.percent }}%", "x": 0.02, "y": 0.84, "w": 0.58, "h": 0.10, "size": 0.042, "font": "mono", "color": "dim"},
+        {"type": "text", "text": "{{ alarm.verdict }}", "x": 0.62, "y": 0.84, "w": 0.36, "h": 0.10, "size": 0.042, "font": "mono", "color": "faint", "align": "right"}
+      ]
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "dwell": 12,
+      "widgets": [
+        {"type": "image", "source": "images.path", "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "fit": "cover", "caption": "{{ images.name }}", "caption_size": 0.042},
+        {"type": "rect", "x": 0.835, "y": 0.04, "w": 0.145, "h": 0.13, "fill": "bg", "outline": "edge", "radius": 14},
+        {"type": "clock", "x": 0.845, "y": 0.045, "w": 0.125, "h": 0.12, "size": 0.072, "font": "mono", "weight": "bold", "align": "center"}
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "dwell": 30,
+      "widgets": [
+        {"type": "clock", "x": 0.03, "y": 0.04, "w": 0.94, "h": 0.55, "size": 0.44, "font": "mono", "weight": "bold", "align": "center", "seconds": true},
+        {"type": "text", "text": "{{ date_text }}", "x": 0.03, "y": 0.60, "w": 0.94, "h": 0.10, "size": 0.056, "font": "mono", "color": "dim", "align": "center"},
+        {"type": "badge", "text": "{{ alarm.verdict }}", "state": "alarm.state", "x": 0.35, "y": 0.74, "w": 0.30, "h": 0.10, "size": 0.042, "radius": 0.018, "font": "mono"},
+        {"type": "text", "text": "{{ system.host }} · up {{ system.uptime|hms }} · CPU {{ system.cpu.percent }}%", "x": 0.03, "y": 0.88, "w": 0.94, "h": 0.08, "size": 0.036, "font": "mono", "color": "faint", "align": "center"}
+      ]
+    }
+  ]
+}

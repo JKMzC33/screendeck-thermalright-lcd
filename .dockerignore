@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+previews
+sim-out
+docs/screens
+config.json
+data
+*.log

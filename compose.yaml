@@ -1,0 +1,26 @@
+services:
+  screendeck:
+    build: .
+    container_name: screendeck
+    restart: unless-stopped
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    group_add:
+      # Host group ids: `getent group docker plugdev` and export them in .env
+      - "${DOCKER_GID:-999}"
+      - "${PLUGDEV_GID:-46}"
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /srv/photos:/photos:ro
+    environment:
+      - SCREENDECK_CONFIG=/data/config.json
+    ports:
+      # Localhost only. For a remote setup bind your tailnet address instead,
+      # e.g. "100.64.0.1:8087:8087"; never expose it to an untrusted LAN.
+      - "127.0.0.1:8087:8087"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,90 @@
+{
+  "id": "square",
+  "name": "Square",
+  "description": "Portrait-friendly layout for 480x480 and 320x320 panels.",
+  "aspect": 1.0,
+  "default_dwell": 15,
+  "palette": {
+    "bg": "#06080f",
+    "card": "#0d1220",
+    "edge": "#243049",
+    "text": "#eef4ff",
+    "dim": "#99aac9",
+    "faint": "#7a8dad",
+    "accent": "#54a9ff",
+    "good": "#2fb872",
+    "warn": "#ffc44d",
+    "bad": "#ff6470"
+  },
+  "fonts": {},
+  "screens": [
+    {
+      "id": "status",
+      "name": "Status",
+      "dwell": 15,
+      "widgets": [
+        {"type": "text", "text": "{{ system.host }}", "x": 0.05, "y": 0.04, "w": 0.52, "h": 0.08, "size": 0.055, "font": "sans", "weight": "bold", "color": "text"},
+        {"type": "clock", "x": 0.58, "y": 0.035, "w": 0.37, "h": 0.09, "size": 0.082, "font": "sans", "weight": "bold", "align": "right"},
+        {"type": "badge", "text": "{{ alarm.verdict }}", "state": "alarm.state", "x": 0.05, "y": 0.14, "w": 0.90, "h": 0.085, "size": 0.045, "radius": 0.042},
+
+        {"type": "rect", "x": 0.05, "y": 0.255, "w": 0.425, "h": 0.46, "fill": "card", "outline": "edge", "radius": 20},
+        {"type": "text", "text": "CPU", "x": 0.07, "y": 0.275, "w": 0.385, "h": 0.06, "size": 0.044, "font": "sans", "weight": "bold", "color": "dim", "align": "center"},
+        {"type": "ring", "label": "", "value": "system.cpu.percent", "unit": "%", "x": 0.10, "y": 0.345, "w": 0.325, "h": 0.325, "thickness": 0.024, "size": 0.092, "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.525, "y": 0.255, "w": 0.425, "h": 0.46, "fill": "card", "outline": "edge", "radius": 20},
+        {"type": "text", "text": "RAM", "x": 0.545, "y": 0.275, "w": 0.385, "h": 0.06, "size": 0.044, "font": "sans", "weight": "bold", "color": "dim", "align": "center"},
+        {"type": "ring", "label": "", "value": "system.mem.percent", "unit": "%", "x": 0.575, "y": 0.345, "w": 0.325, "h": 0.325, "thickness": 0.024, "size": 0.092, "thresholds": [{"value": 85, "state": "warn"}, {"value": 95, "state": "bad"}]},
+
+        {"type": "bar", "label": "DISK · {{ system.disk.free_gb|gb }} free", "value": "system.disk.percent", "x": 0.05, "y": 0.755, "w": 0.90, "h": 0.10, "thickness": 0.032, "label_size": 0.044, "unit": "%", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "text", "text": "up {{ system.uptime|hms }} · load {{ system.load.1 }}", "x": 0.05, "y": 0.89, "w": 0.90, "h": 0.07, "size": 0.040, "font": "sans", "color": "faint", "align": "center"},
+        {"type": "rect", "visible": "{{ docker.containers }}", "x": 0.05, "y": 0.885, "w": 0.90, "h": 0.08, "fill": "bg", "radius": 0},
+        {"type": "text", "visible": "{{ docker.containers }}", "text": "{{ docker.running }}/{{ docker.total }} containers · up {{ system.uptime|hms }}", "x": 0.05, "y": 0.89, "w": 0.90, "h": 0.07, "size": 0.040, "font": "sans", "color": "dim", "align": "center"}
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Server",
+      "dwell": 12,
+      "widgets": [
+        {"type": "text", "text": "SYSTEM", "x": 0.05, "y": 0.04, "w": 0.50, "h": 0.08, "size": 0.052, "font": "sans", "weight": "bold", "color": "accent"},
+        {"type": "clock", "x": 0.58, "y": 0.035, "w": 0.37, "h": 0.09, "size": 0.082, "font": "sans", "weight": "bold", "align": "right"},
+
+        {"type": "rect", "x": 0.05, "y": 0.145, "w": 0.90, "h": 0.495, "fill": "card", "outline": "edge", "radius": 20},
+        {"type": "bar", "label": "CPU · {{ system.cpu.cores }}c", "value": "system.cpu.percent", "x": 0.09, "y": 0.175, "w": 0.82, "h": 0.13, "thickness": 0.028, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+        {"type": "bar", "label": "RAM · {{ system.mem.used_gb|one }}/{{ system.mem.total_gb|int }} GB", "value": "system.mem.percent", "x": 0.09, "y": 0.335, "w": 0.82, "h": 0.13, "thickness": 0.028, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 85, "state": "warn"}, {"value": 95, "state": "bad"}]},
+        {"type": "bar", "label": "DISK · {{ system.disk.free_gb|gb }} free", "value": "system.disk.percent", "x": 0.09, "y": 0.495, "w": 0.82, "h": 0.13, "thickness": 0.028, "label_size": 0.042, "unit": "%", "thresholds": [{"value": 80, "state": "warn"}, {"value": 92, "state": "bad"}]},
+
+        {"type": "rect", "x": 0.05, "y": 0.67, "w": 0.425, "h": 0.20, "fill": "card", "outline": "edge", "radius": 18},
+        {"type": "metric", "label": "LOAD 1m", "label_size": 0.036, "value": "system.load.1", "x": 0.08, "y": 0.69, "w": 0.365, "h": 0.16, "size": 0.088, "font": "sans"},
+
+        {"type": "rect", "x": 0.525, "y": 0.67, "w": 0.425, "h": 0.20, "fill": "card", "outline": "edge", "radius": 18},
+        {"type": "text", "text": "NETWORK", "x": 0.555, "y": 0.69, "w": 0.365, "h": 0.05, "size": 0.036, "font": "sans", "color": "faint", "valign": "top"},
+        {"type": "text", "text": "↓ {{ system.net.rx_mbps }} Mb/s\n↑ {{ system.net.tx_mbps }} Mb/s", "x": 0.555, "y": 0.745, "w": 0.365, "h": 0.11, "size": 0.044, "font": "sans", "color": "text", "max_lines": 2},
+
+        {"type": "text", "text": "{{ system.host }} · up {{ system.uptime|hms }}", "x": 0.05, "y": 0.895, "w": 0.90, "h": 0.065, "size": 0.04, "font": "sans", "color": "faint", "align": "center"}
+      ]
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "dwell": 12,
+      "widgets": [
+        {"type": "image", "source": "images.path", "x": 0, "y": 0, "w": 1, "h": 1, "fit": "cover", "caption": "{{ images.name }}", "caption_size": 0.042},
+        {"type": "rect", "x": 0.71, "y": 0.045, "w": 0.24, "h": 0.115, "fill": "bg", "outline": "edge", "radius": 18},
+        {"type": "clock", "x": 0.725, "y": 0.05, "w": 0.21, "h": 0.105, "size": 0.065, "font": "sans", "weight": "bold", "align": "center"}
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "dwell": 30,
+      "widgets": [
+        {"type": "clock", "x": 0.05, "y": 0.16, "w": 0.90, "h": 0.30, "size": 0.22, "font": "sans", "weight": "bold", "align": "center", "seconds": true},
+        {"type": "text", "text": "{{ date_text }}", "x": 0.05, "y": 0.48, "w": 0.90, "h": 0.10, "size": 0.05, "font": "sans", "color": "dim", "align": "center"},
+        {"type": "badge", "text": "{{ alarm.verdict }}", "state": "alarm.state", "x": 0.14, "y": 0.67, "w": 0.72, "h": 0.11, "size": 0.046, "radius": 0.055},
+        {"type": "text", "text": "{{ system.host }} · CPU {{ system.cpu.percent }}% · RAM {{ system.mem.percent }}%", "x": 0.05, "y": 0.87, "w": 0.90, "h": 0.07, "size": 0.04, "font": "sans", "color": "faint", "align": "center"}
+      ]
+    }
+  ]
+}
